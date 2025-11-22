@@ -1,0 +1,224 @@
+import { StyleSheet } from 'react-native';
+import { colors } from './colors';
+
+export const componentStyles = StyleSheet.create({
+  statBox: {
+  borderRadius: 12,
+  padding: 16,
+  flex: 1,
+  marginHorizontal: 8,
+  justifyContent: 'center',
+  alignItems: 'center',
+  height: 100,       
+  minWidth: 100,      
+  overflow: 'hidden',
+  shadowColor: colors.shadow,
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.15,
+  shadowRadius: 2,
+  elevation: 3,
+},
+
+statBoxPrimary: {
+  backgroundColor: colors.primary,
+},
+
+statBoxSecondary: {
+  backgroundColor: colors.white,
+  borderWidth: 2,
+  borderColor: colors.mediumGray,
+},
+
+statBoxNumber: {
+  fontSize: 32,
+  fontWeight: '700',
+  marginBottom: 4,
+},
+
+statBoxLabel: {
+  fontSize: 12,
+  fontWeight: '600',
+},
+
+statBoxNumberDark: {
+  color: colors.black,
+},
+statBoxNumberLight: {
+  color: colors.black,
+},
+
+statBoxLabelDark: {
+  color: colors.black,
+},
+statBoxLabelLight: {
+  color: colors.mediumGray,
+},
+
+
+  // Enhanced MessageCard
+  messageCard: {
+    marginHorizontal: 16,
+    marginVertical: 8,
+    borderRadius: 12,
+    padding: 14,
+    backgroundColor: colors.white,
+    borderLeftWidth: 4,
+  },
+  messageCardSafe: {
+    borderLeftColor: colors.success,
+  },
+  messageCardSuspicious: {
+    borderLeftColor: colors.danger,
+  },
+  messageCardHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: 10,
+  },
+  messageSender: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.black,
+    marginBottom: 4,
+  },
+  messagePreview: {
+    fontSize: 12,
+    color: colors.mediumGray,
+    lineHeight: 18,
+  },
+  favoriteIcon: {
+    fontSize: 18,
+    marginLeft: 8,
+  },
+  messageCardFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  messageRiskBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+  },
+  messageRiskBadgeText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: colors.white,
+  },
+  urlBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+    backgroundColor: '#E3F2FD',
+  },
+  urlBadgeText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#1976D2',
+  },
+  messageActions: {
+    marginLeft: 'auto',
+    flexDirection: 'row',
+    gap: 8,
+  },
+  actionButton: {
+    padding: 6,
+    borderRadius: 6,
+    backgroundColor: colors.lightGray,
+  },
+
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: colors.white,
+    borderRadius: 16,
+    padding: 24,
+    width: '85%',
+    maxWidth: 400,
+    maxHeight: '85%',
+    shadowColor: colors.shadow,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 10,
+  },
+  modalSafe: {
+    borderWidth: 2,
+    borderColor: colors.success,
+  },
+  modalSuspicious: {
+    borderWidth: 2,
+    borderColor: colors.danger,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    marginBottom: 12,
+    color: colors.black,
+  },
+  modalMessage: {
+    fontSize: 14,
+    color: colors.mediumGray,
+    lineHeight: 20,
+    marginBottom: 16,
+  },
+  modalButtonContainer: {
+    marginTop: 20,
+    gap: 10,
+    borderTopWidth: 1,
+    borderTopColor: '#F0F0F0',
+    paddingTop: 16,
+  },
+  modalButton: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 48,
+  },
+  modalButtonPrimary: {
+    backgroundColor: colors.primary,
+  },
+  modalButtonSecondary: {
+    backgroundColor: colors.darkGray,
+  },
+  modalButtonDanger: {
+    backgroundColor: colors.danger,
+  },
+  modalButtonText: {
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  modalButtonTextDark: {
+    color: colors.black,
+  },
+  modalButtonTextLight: {
+    color: colors.white,
+  },
+  
+  patternsList: {
+    backgroundColor: colors.lightGray,
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 16,
+  },
+  patternTag: {
+    backgroundColor: colors.white,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+    marginRight: 6,
+    marginBottom: 6,
+  },
+  patternTagText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: colors.black,
+  },
+});

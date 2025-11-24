@@ -2,78 +2,83 @@ import { StyleSheet } from 'react-native';
 import { colors } from './colors';
 
 export const componentStyles = StyleSheet.create({
-  statBox: {
-  borderRadius: 12,
-  padding: 16,
-  flex: 1,
-  marginHorizontal: 8,
-  justifyContent: 'center',
-  alignItems: 'center',
-  height: 100,       
-  minWidth: 100,      
-  overflow: 'hidden',
-  shadowColor: colors.shadow,
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.15,
-  shadowRadius: 2,
-  elevation: 3,
-},
+statBox: {
+    borderRadius: 15,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
+    flex: 1,
+    marginHorizontal: 0,
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    height: 100,
+    width: 100,             
+    overflow: 'hidden',
+    shadowColor: colors.shadow,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 2,
+    elevation: 3,
+  },
 
-statBoxPrimary: {
-  backgroundColor: colors.primary,
-},
+  statBoxPrimary: {
+    backgroundColor: colors.primary,
+  },
 
-statBoxSecondary: {
-  backgroundColor: colors.white,
-  borderWidth: 2,
-  borderColor: colors.mediumGray,
-},
-
-statBoxNumber: {
-  fontSize: 32,
-  fontWeight: '700',
-  marginBottom: 4,
-},
-
-statBoxLabel: {
-  fontSize: 12,
-  fontWeight: '600',
-},
-
-statBoxNumberDark: {
-  color: colors.black,
-},
-statBoxNumberLight: {
-  color: colors.black,
-},
-
-statBoxLabelDark: {
-  color: colors.black,
-},
-statBoxLabelLight: {
-  color: colors.mediumGray,
-},
-
-
-  // Enhanced MessageCard
-  messageCard: {
-    marginHorizontal: 16,
-    marginVertical: 8,
-    borderRadius: 12,
-    padding: 14,
+  statBoxSecondary: {
     backgroundColor: colors.white,
-    borderLeftWidth: 4,
+    borderWidth: 1,
+    borderColor: '#f56262ff',
+  },
+
+  statBoxNumber: {
+    fontSize: 30,
+    fontWeight: '700',
+    marginTop: 8,
+    alignSelf: 'flex',
+    textAlign: 'left',
+  },
+
+  statBoxLabel: {
+    fontSize: 12,
+    fontWeight: '450',
+    textAlign: 'left',
+  },
+
+  statBoxNumberDark: {
+    color: colors.black,
+  },
+  statBoxNumberLight: {
+    color: colors.black,
+  },
+  statBoxLabelDark: {
+    color: colors.black,
+  },
+  statBoxLabelLight: {
+    color: colors.black,
+  },
+
+
+  messageCard: {
+    marginHorizontal: 5,
+    marginVertical: 5,
+    borderRadius: 14,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    backgroundColor: colors.white,
+    borderWidth: 1,          // full outline
+    borderColor: '#E5E5E5',  
   },
   messageCardSafe: {
-    borderLeftColor: colors.success,
+    borderColor: '#dbdbdbff',  
   },
   messageCardSuspicious: {
-    borderLeftColor: colors.danger,
+    borderColor: colors.danger, 
   },
+
   messageCardHeader: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    marginBottom: 10,
   },
   messageSender: {
     fontSize: 14,
@@ -83,7 +88,7 @@ statBoxLabelLight: {
   },
   messagePreview: {
     fontSize: 12,
-    color: colors.mediumGray,
+    color: colors.black,
     lineHeight: 18,
   },
   favoriteIcon: {

@@ -3,13 +3,14 @@ import {
   View,
   ScrollView,
   Animated,
-  TouchableOpacity,
   Text,
   Dimensions,
   StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../styles/colors';
+import { SlideButton } from '../components/SlideButton';
+import { GridBackground } from '../components/GridBackground';
 
 const { width, height } = Dimensions.get('window');
 
@@ -20,13 +21,13 @@ const SLIDES = [
     icon: '🛡️',
   },
   {
-    title: 'Detect Scams\nInstantly',
-    subtitle: 'Real-time SMS scam detection powered by advanced machine learning',
+    title: 'Detect Scams\nFast',
+    subtitle: 'Fast SMS scam detection to protect you',
     icon: '🔍',
   },
   {
-    title: 'Stay Safe\nOnline',
-    subtitle: 'Identify phishing, fraud, and malicious messages before they harm you',
+    title: 'Developed by\nBSIT Students',
+    subtitle: 'Identify malicious messages before they harm you',
     icon: '🔒',
   },
 ];
@@ -47,35 +48,24 @@ function LandingScreen({ navigation }) {
     setCurrentIndex(index);
   };
 
-  const handleNext = () => {
-    if (currentIndex < SLIDES.length - 1) {
-      scrollViewRef.current?.scrollTo({
-        x: (currentIndex + 1) * width,
-        animated: true,
-      });
-      setCurrentIndex(currentIndex + 1);
-    } else {
-      // Navigate to main app
-      navigation.navigate('MainApp');
-    }
-  };
+  const handleSlideComplete = () => {
+  console.log('🎯 Slide Complete - Navigating to MainApp');
 
-  const handleGetStarted = () => {
-    navigation.navigate('MainApp');
-  };
+  setTimeout(() => {
+    navigation.reset({
+      index: 0,
+      routes: [{ name: 'MainApp' }],
+    });
+  }, 1); // tiny delay
+};
 
-  const handlePrevious = () => {
-    if (currentIndex > 0) {
-      scrollViewRef.current?.scrollTo({
-        x: (currentIndex - 1) * width,
-        animated: true,
-      });
-      setCurrentIndex(currentIndex - 1);
-    }
-  };
+
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+      {/* Grid Background */}
+      <GridBackground />
+
       {/* Full Screen Scroll View */}
       <ScrollView
         ref={scrollViewRef}
@@ -87,12 +77,10 @@ function LandingScreen({ navigation }) {
         showsHorizontalScrollIndicator={false}
         scrollEnabled={true}
         contentContainerStyle={{ flexGrow: 1 }}
+        style={styles.scrollView}
       >
         {SLIDES.map((slide, index) => (
           <View key={index} style={styles.slide}>
-            {/* Dark Background */}
-            <View style={styles.darkBackground} />
-
             {/* Content Card - Bottom with All Elements Inside */}
             <View style={styles.contentWrapper}>
               <View style={styles.card}>
@@ -112,7 +100,7 @@ function LandingScreen({ navigation }) {
                     ];
                     const dotWidth = scrollX.interpolate({
                       inputRange,
-                      outputRange: [8, 24, 8],
+                      outputRange: [6, 6, 6],
                       extrapolate: 'clamp',
                     });
 
@@ -137,41 +125,9 @@ function LandingScreen({ navigation }) {
                   })}
                 </View>
 
-                {/* Button Row - Inside Card */}
-                <View style={styles.buttonRow}>
-                  {/* Get Started Button */}
-                  <TouchableOpacity
-                    style={styles.getStartedButton}
-                    onPress={handleNext}
-                    activeOpacity={0.8}
-                  >
-                    <Text style={styles.buttonText}>Get Started</Text>
-                  </TouchableOpacity>
-
-                  {/* Navigation Arrows */}
-                  <View style={styles.arrowContainer}>
-                    <TouchableOpacity
-                      onPress={handlePrevious}
-                      disabled={currentIndex === 0}
-                      style={styles.arrowButton}
-                    >
-                      <Text
-                        style={[
-                          styles.arrow,
-                          currentIndex === 0 && styles.arrowDisabled,
-                        ]}
-                      >
-                        ‹
-                      </Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      onPress={handleNext}
-                      style={styles.arrowButton}
-                    >
-                      <Text style={styles.arrow}>›</Text>
-                    </TouchableOpacity>
-                  </View>
+                {/* Slide Button - Inside Card (All White) */}
+                <View style={styles.sliderWrapper}>
+                  <SlideButton onSlideComplete={handleSlideComplete} />
                 </View>
               </View>
             </View>
@@ -185,30 +141,27 @@ function LandingScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A1A1A',
+    backgroundColor: '#0A0A0A',
+  },
+  scrollView: {
+    flex: 1,
   },
   slide: {
     width: width,
     height: height,
     flex: 1,
-  },
-  darkBackground: {
-    flex: 1,
-    backgroundColor: '#1A1A1A',
+    justifyContent: 'flex-end',
   },
   contentWrapper: {
-    position: 'absolute',
-    bottom: 30,
-    left: 16,
-    right: 16,
-    maxHeight: 320,
+    paddingBottom: 30,
+    paddingHorizontal: 16,
   },
   card: {
     backgroundColor: colors.white,
     borderRadius: 20,
     paddingTop: 20,
     paddingHorizontal: 20,
-    paddingBottom: 16,
+    paddingBottom: 20,
     shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
@@ -217,10 +170,10 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontWeight: '700',
+    fontWeight: '600',
     color: colors.black,
-    lineHeight: 36,
-    marginBottom: 10,
+    lineHeight: 30,
+    marginBottom: 5,
   },
   subtitle: {
     fontSize: 13,
@@ -240,52 +193,10 @@ const styles = StyleSheet.create({
     borderRadius: 2.5,
     backgroundColor: colors.primary,
   },
-  buttonRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: '#1A1A1A',
-    borderBottomLeftRadius: 20,
-    borderBottomRightRadius: 20,
-    marginLeft: -20,
-    marginRight: -20,
-    marginBottom: -16,
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    gap: 12,
-  },
-  getStartedButton: {
-    backgroundColor: colors.primary,
-    paddingHorizontal: 28,
-    paddingVertical: 11,
-    borderRadius: 20,
-    flex: 1,
-    alignItems: 'center',
+  sliderWrapper: {
     justifyContent: 'center',
-    minHeight: 42,
-  },
-  buttonText: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: colors.black,
-  },
-  arrowContainer: {
-    flexDirection: 'row',
-    gap: 6,
     alignItems: 'center',
-  },
-  arrowButton: {
-    paddingHorizontal: 6,
-    paddingVertical: 4,
-  },
-  arrow: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: colors.white,
-  },
-  arrowDisabled: {
-    color: '#666',
-    opacity: 0.4,
+    marginTop: 8,
   },
 });
 

@@ -9,6 +9,7 @@ import {
   Alert,
   FlatList,
 } from 'react-native';
+import { GridBackgroundLight } from '../components/GridBackgroundLight';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { homeStyles } from '../styles/home';
@@ -85,7 +86,7 @@ function HomeScreen({ navigation }) {
   const applyFilters = async () => {
     let filtered = messages;
 
-    // Apply search filter
+   // Apply search filter
     if (searchText.trim()) {
       filtered = filtered.filter((msg) =>
         msg.messageContent.toLowerCase().includes(searchText.toLowerCase())
@@ -97,7 +98,7 @@ function HomeScreen({ navigation }) {
       filtered = filtered.filter((msg) => msg.classification === filterType);
     }
 
-    setFilteredMessages(filtered);
+    setFilteredMessages(filtered); 
   };
 
   const handleAnalyzeMessage = async () => {
@@ -210,14 +211,17 @@ function HomeScreen({ navigation }) {
 
   return (
     <SafeAreaView style={homeStyles.container} edges={['bottom']}>
+      {/* White grid background */}
+      <GridBackgroundLight />
       <ScrollView
         contentContainerStyle={homeStyles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
         {/* Header */}
         <View style={homeStyles.header}>
-          <Text style={homeStyles.headerTitle}>Detext</Text>
-          <Text style={homeStyles.headerSubtitle}>v1.1</Text>
+           <Text style={homeStyles.headerTitle}>
+           Detext <Text style={homeStyles.headerSubtitleInline}>v1.1</Text>
+           </Text>
         </View>
 
         {/* Statistics Cards */}
@@ -229,7 +233,7 @@ function HomeScreen({ navigation }) {
           />
           <StatBox
             number={suspiciousCount}
-            label="Suspicious"
+            label="Suspicious Messages"
             type="secondary"
           />
         </View>
@@ -238,7 +242,7 @@ function HomeScreen({ navigation }) {
         <View style={homeStyles.analysisSection}>
           <View style={homeStyles.inputContainer}>
             <Text style={homeStyles.label}>
-              📝 Enter message to analyze
+              🔍︎ Enter message to analyze
             </Text>
             <TextInput
               style={homeStyles.input}
@@ -263,14 +267,14 @@ function HomeScreen({ navigation }) {
               <ActivityIndicator color={colors.black} />
             ) : (
               <Text style={homeStyles.analyzeButtonText}>
-                🔍 Analyze Message
+                Analyze Message
               </Text>
             )}
           </TouchableOpacity>
         </View>
 
-        {/* Search & Filter Section */}
-        {hasMessages && (
+        {/* Search & Filter Section - TEMPORARILY COMMENTED OUT */}
+        {/* {hasMessages && (
           <View style={homeStyles.searchFilterSection}>
             <View style={homeStyles.searchContainer}>
               <TextInput
@@ -313,53 +317,99 @@ function HomeScreen({ navigation }) {
               ))}
             </View>
           </View>
-        )}
+        )} */}
 
         {/* Messages List */}
-        <View style={homeStyles.messagesSection}>
-          {loading ? (
-            <View style={homeStyles.centerContainer}>
-              <ActivityIndicator size="large" color={colors.primary} />
-            </View>
-          ) : filteredMessages.length === 0 ? (
-            <View style={homeStyles.emptyStateContainer}>
-              <Text style={homeStyles.emptyStateIcon}>📭</Text>
-              <Text style={homeStyles.emptyStateTitle}>No messages yet</Text>
-              <Text style={homeStyles.emptyStateText}>
-                {searchText
-                  ? 'No messages match your search'
-                  : 'Analyze a message to get started'}
-              </Text>
-            </View>
-          ) : (
-            <>
-              <View style={homeStyles.messagesHeader}>
-                <Text style={homeStyles.messagesTitle}>
-                  Messages ({filteredMessages.length})
+<View style={homeStyles.messagesSection}>
+  {loading ? (
+    <View style={homeStyles.centerContainer}>
+      <ActivityIndicator size="large" color={colors.primary} />
+    </View>
+  ) : filteredMessages.length === 0 ? (
+    <View style={homeStyles.emptyStateContainer}>
+      <Text style={homeStyles.emptyStateIcon}>📭</Text>
+      <Text style={homeStyles.emptyStateTitle}>No messages yet</Text>
+      <Text style={homeStyles.emptyStateText}>
+        {searchText
+          ? 'No messages match your search'
+          : 'Analyze a message to get started'}
+      </Text>
+    </View>
+  ) : (
+    <>
+      {/* Wrapper gives us a relative parent for the dropdown */}
+      <View style={homeStyles.messagesHeaderWrapper}>
+        <View style={homeStyles.messagesHeader}>
+          <Text style={homeStyles.messagesTitle}>Live Messages</Text>
+
+          {filteredMessages.length > 0 && (
+            <View style={homeStyles.sortContainer}>
+              <Text style={homeStyles.sortLabel}>Sort by:</Text>
+
+              <TouchableOpacity
+                style={homeStyles.sortButton}
+                onPress={() => setShowFilterMenu((prev) => !prev)}
+              >
+                <Text style={homeStyles.sortValue}>
+                  {filterType === 'ALL'
+                    ? 'Latest'
+                    : filterType === 'SAFE'
+                    ? 'Safe'
+                    : 'Suspicious'}
                 </Text>
-                {filteredMessages.length > 0 && (
-                  <TouchableOpacity onPress={handleClearAllMessages}>
-                    <Text style={homeStyles.clearAllText}>Clear All</Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-              <FlatList
-                data={filteredMessages}
-                keyExtractor={(item) => item.id}
-                renderItem={({ item }) => (
-                  <MessageCard
-                    message={item}
-                    onPress={() => handleMessagePress(item)}
-                    onFavorite={() => handleFavoriteToggle(item.id)}
-                    onDelete={() => handleDeleteMessage(item.id)}
-                  />
-                )}
-                scrollEnabled={false}
-                nestedScrollEnabled={false}
-              />
-            </>
+                <Text style={homeStyles.sortChevron}>▾</Text>
+              </TouchableOpacity>
+            </View>
           )}
         </View>
+
+        {showFilterMenu && filteredMessages.length > 0 && (
+          <View style={homeStyles.sortDropdown}>
+            {[
+              { label: 'Latest', value: 'ALL' },
+              { label: 'Safe', value: 'SAFE' },
+              { label: 'Suspicious', value: 'SUSPICIOUS' },
+            ].map((option) => (
+              <TouchableOpacity
+                key={option.value}
+                style={homeStyles.sortOption}
+                onPress={() => {
+                  setFilterType(option.value);
+                  setShowFilterMenu(false);
+                }}
+              >
+                <Text
+                  style={[
+                    homeStyles.sortOptionText,
+                    filterType === option.value &&
+                      homeStyles.sortOptionTextActive,
+                  ]}
+                >
+                  {option.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+      </View>
+
+      <FlatList
+        data={filteredMessages}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <MessageCard
+            message={item}
+            onPress={() => handleMessagePress(item)}
+            onFavorite={() => handleFavoriteToggle(item.id)}
+            onDelete={() => handleDeleteMessage(item.id)}
+          />
+        )}
+        scrollEnabled={false}
+        nestedScrollEnabled={false}
+      />
+    </>
+  )}
+</View>
       </ScrollView>
 
       {/* Result Modal */}

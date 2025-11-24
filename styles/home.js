@@ -2,21 +2,16 @@ import { StyleSheet } from 'react-native';
 import { colors } from './colors';
 
 export const homeStyles = StyleSheet.create({
-  container: {
+container: {
     flex: 1,
-    backgroundColor: colors.lightGray,
+    backgroundColor: 'transparent',
   },
   scrollContent: {
     flexGrow: 1,
     paddingBottom: 24,
   },
-  centerContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   header: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 24,   
     paddingTop: 20,
     paddingBottom: 8,
   },
@@ -25,64 +20,68 @@ export const homeStyles = StyleSheet.create({
     fontWeight: '700',
     color: colors.black,
   },
-  headerSubtitle: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: colors.primary,
-  },
+  headerSubtitleInline: {
+  fontSize: 12, 
+  fontWeight: '400',
+  color: '#000000ff', 
+   },
   statsContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 24,
-    paddingHorizontal: 12,
-    gap: 12,
+    justifyContent: 'center',
+    alignItems: 'stretch',
+    paddingHorizontal: 24,  
+    marginBottom: 12,
+    gap: 8,                  
+    width: '100%',
+    maxWidth: 420,
+    alignSelf: 'center',
   },
-  analysisSection: {
-    paddingHorizontal: 16,
+   analysisSection: {
+    paddingHorizontal: 24,   
     marginBottom: 24,
+    alignItems: 'center',   
   },
   inputContainer: {
-    marginBottom: 12,
+    marginBottom: 10,
+    width: '100%',
+    maxWidth: 420,           
   },
   label: {
     fontSize: 12,
     fontWeight: '600',
     color: colors.mediumGray,
-    marginBottom: 8,
+    marginBottom: 6,
   },
   input: {
     backgroundColor: colors.white,
-    borderRadius: 8,
+    borderRadius: 14,
     paddingHorizontal: 12,
-    paddingVertical: 12,
+    paddingVertical: 10,
     borderWidth: 1,
     borderColor: '#E0E0E0',
     fontSize: 14,
     color: colors.black,
-    minHeight: 80,
+    minHeight: 100,           
     textAlignVertical: 'top',
   },
   analyzeButton: {
-    backgroundColor: colors.primary,
-    paddingVertical: 14,
-    paddingHorizontal: 24,
-    borderRadius: 8,
+    backgroundColor: '#000',
+    paddingVertical: 8,     
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 12,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 4,
+    marginTop: 1,
+    alignSelf: 'center',
+    width: '80%',            
   },
   analyzeButtonText: {
-    fontSize: 16,
+    fontSize: 16,            
     fontWeight: '600',
-    color: colors.black,
+    color: colors.white,
   },
+  /*
   searchFilterSection: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 20,
     marginBottom: 20,
   },
   searchContainer: {
@@ -130,26 +129,86 @@ export const homeStyles = StyleSheet.create({
   },
   filterButtonTextActive: {
     color: colors.black,
-  },
+  },  */
   messagesSection: {
     flex: 1,
+    paddingHorizontal: 20,
   },
+
+  // NEW: wrapper for header + dropdown
+  messagesHeaderWrapper: {
+    position: 'relative',
+    zIndex: 10, 
+    marginBottom: 8,
+  },
+
   messagesHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    marginBottom: 12,
   },
+
   messagesTitle: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '700',
     color: colors.black,
   },
-  clearAllText: {
+
+  // "Sort by: Latest ▾"
+  sortContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  sortLabel: {
     fontSize: 12,
+    color: colors.mediumGray,
+  },
+  sortButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 999,
+  },
+  sortValue: {
+    fontSize: 13,
     fontWeight: '600',
-    color: colors.danger,
+    color: colors.black,
+  },
+  sortChevron: {
+    fontSize: 11,
+    color: colors.black,
+    marginLeft: 2,
+  },
+
+  // DROPDOWN – absolute so it overlaps cards, and a bit bigger
+  sortDropdown: {
+    position: 'absolute',
+    top: '100%',      
+    right: 0,
+    marginTop: 6,
+    width: 160,      
+    backgroundColor: colors.white,
+    borderRadius: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+
+    shadowColor: colors.shadow,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    elevation: 5,
+  },
+  sortOption: {
+    paddingVertical: 6,
+  },
+  sortOptionText: {
+    fontSize: 13,
+    color: colors.mediumGray,
+  },
+  sortOptionTextActive: {
+    color: colors.black,
+    fontWeight: '600',
   },
   emptyStateContainer: {
     paddingVertical: 60,

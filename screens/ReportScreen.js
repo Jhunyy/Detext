@@ -12,13 +12,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { reportStyles } from '../styles/report';
 import { colors } from '../styles/colors';
 import { saveReport } from '../utils/storage';
+import { GridBackgroundLight } from '../components/GridBackgroundLight';
 
 const REPORT_REASONS = [
-  'False Detection (Should be safe)',
-  'False Detection (Should be marked as scam)',
-  'Message too aggressive',
-  'Incorrect classification',
-  'Other',
+  'Incorret Classification (Should be safe)',
+  'Incorrect Classification (Should be marked as scam)',
+  'Other (please specify)',
 ];
 
 function ReportScreen({ navigation, route }) {
@@ -65,137 +64,142 @@ function ReportScreen({ navigation, route }) {
 
   return (
     <SafeAreaView style={reportStyles.container} edges={['bottom']}>
-      <View style={reportStyles.header}>
-        <Text style={reportStyles.headerTitle}>Report Message</Text>
-        <TouchableOpacity
-          style={reportStyles.closeButton}
-          onPress={() => navigation.goBack()}
+      {/* Background layer */}
+      <GridBackgroundLight />
+
+      <View style={{ flex: 1 }}>
+        <View style={reportStyles.header}>
+          <Text style={reportStyles.headerTitle}>Report Message</Text>
+          <TouchableOpacity
+            style={reportStyles.closeButton}
+            onPress={() => navigation.goBack()}
+          >
+            <Text style={reportStyles.closeButtonText}>✕</Text>
+          </TouchableOpacity>
+        </View>
+
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: 24 }}
+          showsVerticalScrollIndicator={false}
         >
-          <Text style={reportStyles.closeButtonText}>✕</Text>
-        </TouchableOpacity>
-      </View>
-
-      <ScrollView
-        contentContainerStyle={{ paddingBottom: 24 }}
-        showsVerticalScrollIndicator={false}
-      >
-        <View style={reportStyles.content}>
-          {message && (
-            <View
-              style={[
-                reportStyles.messageCard,
-                isSuspicious
-                  ? reportStyles.messageCardSuspicious
-                  : reportStyles.messageCardSafe,
-              ]}
-            >
-              <Text style={reportStyles.messageContent}>
-                {message.messageContent || 'Message details not available'}
-              </Text>
-              <Text style={reportStyles.messageMetadata}>
-                Classification:{' '}
-                {message.classification || 'Unknown'} • Risk Score:{' '}
-                {message.riskScore || 'N/A'}%
-              </Text>
-            </View>
-          )}
-
-          <View style={reportStyles.section}>
-            <Text style={reportStyles.sectionTitle}>Report Reason</Text>
-            <Text style={reportStyles.label}>
-              Why are you reporting this message?
-            </Text>
-
-            <TouchableOpacity
-              style={reportStyles.dropdown}
-              onPress={() => setShowReasonDropdown(!showReasonDropdown)}
-            >
-              <Text style={reportStyles.dropdownText}>
-                {selectedReason || 'Select a reason...'}
-              </Text>
-            </TouchableOpacity>
-
-            {showReasonDropdown && (
-              <View style={reportStyles.dropdownOptions}>
-                {REPORT_REASONS.map((reason, index) => (
-                  <TouchableOpacity
-                    key={index}
-                    style={reportStyles.dropdownOption}
-                    onPress={() => {
-                      setSelectedReason(reason);
-                      setShowReasonDropdown(false);
-                    }}
-                  >
-                    <Text style={reportStyles.dropdownOptionText}>
-                      {reason}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-          </View>
-
-          <View style={reportStyles.section}>
-            <Text style={reportStyles.sectionTitle}>Additional Details</Text>
-            <Text style={reportStyles.label}>
-              Provide any additional information (optional)
-            </Text>
-            <TextInput
-              style={reportStyles.textInput}
-              placeholder="Add details about why you're reporting this message..."
-              placeholderTextColor={colors.mediumGray}
-              value={details}
-              onChangeText={setDetails}
-              multiline
-              editable={!submitting}
-            />
-          </View>
-
-          {submitted && (
-            <View style={reportStyles.successMessage}>
-              <Text style={reportStyles.successMessageText}>
-                ✓ Report submitted successfully
-              </Text>
-            </View>
-          )}
-
-          <View style={reportStyles.buttonContainer}>
-            <TouchableOpacity
-              style={[reportStyles.button, reportStyles.secondaryButton]}
-              onPress={() => navigation.goBack()}
-              disabled={submitting}
-            >
-              <Text
+          <View style={reportStyles.content}>
+            {message && (
+              <View
                 style={[
-                  reportStyles.buttonText,
-                  reportStyles.buttonTextSecondary,
+                  reportStyles.messageCard,
+                  isSuspicious
+                    ? reportStyles.messageCardSuspicious
+                    : reportStyles.messageCardSafe,
                 ]}
               >
-                Cancel
-              </Text>
-            </TouchableOpacity>
+                <Text style={reportStyles.messageContent}>
+                  {message.messageContent || 'Message details not available'}
+                </Text>
+                <Text style={reportStyles.messageMetadata}>
+                  Classification:{' '}
+                  {message.classification || 'Unknown'} • Risk Score:{' '}
+                  {message.riskScore || 'N/A'}%
+                </Text>
+              </View>
+            )}
 
-            <TouchableOpacity
-              style={[reportStyles.button, reportStyles.primaryButton]}
-              onPress={handleSubmitReport}
-              disabled={submitting}
-            >
-              {submitting ? (
-                <ActivityIndicator color={colors.black} />
-              ) : (
+            <View style={reportStyles.section}>
+              <Text style={reportStyles.sectionTitle}>Report Reason</Text>
+              <Text style={reportStyles.label}>
+                Why are you reporting this message?
+              </Text>
+
+              <TouchableOpacity
+                style={reportStyles.dropdown}
+                onPress={() => setShowReasonDropdown(!showReasonDropdown)}
+              >
+                <Text style={reportStyles.dropdownText}>
+                  {selectedReason || 'Select a reason...'}
+                </Text>
+              </TouchableOpacity>
+
+              {showReasonDropdown && (
+                <View style={reportStyles.dropdownOptions}>
+                  {REPORT_REASONS.map((reason, index) => (
+                    <TouchableOpacity
+                      key={index}
+                      style={reportStyles.dropdownOption}
+                      onPress={() => {
+                        setSelectedReason(reason);
+                        setShowReasonDropdown(false);
+                      }}
+                    >
+                      <Text style={reportStyles.dropdownOptionText}>
+                        {reason}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+            </View>
+
+            <View style={reportStyles.section}>
+              <Text style={reportStyles.sectionTitle}>Additional Details</Text>
+              <Text style={reportStyles.label}>
+                Provide any additional information (optional)
+              </Text>
+              <TextInput
+                style={reportStyles.textInput}
+                placeholder="Add details about why you're reporting this message..."
+                placeholderTextColor={colors.mediumGray}
+                value={details}
+                onChangeText={setDetails}
+                multiline
+                editable={!submitting}
+              />
+            </View>
+
+            {submitted && (
+              <View style={reportStyles.successMessage}>
+                <Text style={reportStyles.successMessageText}>
+                  ✓ Report submitted successfully
+                </Text>
+              </View>
+            )}
+
+            <View style={reportStyles.buttonContainer}>
+              <TouchableOpacity
+                style={[reportStyles.button, reportStyles.secondaryButton]}
+                onPress={() => navigation.goBack()}
+                disabled={submitting}
+              >
                 <Text
                   style={[
                     reportStyles.buttonText,
-                    reportStyles.buttonTextPrimary,
+                    reportStyles.buttonTextSecondary,
                   ]}
                 >
-                  Send Report
+                  Cancel
                 </Text>
-              )}
-            </TouchableOpacity>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[reportStyles.button, reportStyles.primaryButton]}
+                onPress={handleSubmitReport}
+                disabled={submitting}
+              >
+                {submitting ? (
+                  <ActivityIndicator color={colors.black} />
+                ) : (
+                  <Text
+                    style={[
+                      reportStyles.buttonText,
+                      reportStyles.buttonTextPrimary,
+                    ]}
+                  >
+                    Send Report
+                  </Text>
+                )}
+              </TouchableOpacity>
+            </View>
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }

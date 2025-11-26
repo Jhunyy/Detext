@@ -191,30 +191,3 @@ export const getReports = async () => {
     return [];
   }
 };
-
-export const exportAnalysis = async (messageId) => {
-  try {
-    const messages = await getMessages();
-    const message = messages.find((m) => m.id === messageId);
-    if (!message) throw new Error('Message not found');
-
-    const report = {
-      message: message.messageContent,
-      analysis: {
-        classification: message.classification,
-        riskScore: message.riskScore,
-        detectedPatterns: message.patterns,
-        categories: message.categories,
-        suspiciousKeywords: message.suspiciousKeywords,
-        urlCount: message.urlCount,
-      },
-      timestamp: message.timestamp,
-      exportedAt: new Date().toISOString(),
-    };
-
-    return JSON.stringify(report, null, 2);
-  } catch (error) {
-    console.error('Error exporting analysis:', error);
-    throw error;
-  }
-};

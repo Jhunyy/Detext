@@ -4,15 +4,15 @@ import { colors } from './colors';
 export const reportStyles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.lightGray,
+    backgroundColor: colors.gray,
   },
   scrollContent: {
     paddingBottom: 24,
   },
   header: {
     paddingHorizontal: 16,
-    paddingTop: 20,
-    paddingBottom: 16,
+    paddingTop: 30,
+    paddingBottom: 10,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -27,13 +27,13 @@ export const reportStyles = StyleSheet.create({
   },
   closeButtonText: {
     fontSize: 24,
-    color: colors.mediumGray,
+    color: colors.black,
   },
   content: {
     paddingHorizontal: 16,
   },
   messageCard: {
-    backgroundColor: colors.white,
+    backgroundColor: '#ffffffff',
     borderRadius: 12,
     padding: 16,
     marginBottom: 20,
@@ -115,20 +115,20 @@ export const reportStyles = StyleSheet.create({
   },
   buttonContainer: {
     flexDirection: 'row',
-    gap: 12,
-    justifyContent: 'flex-end',
-    marginTop: 24,
+    gap: 24,
+    justifyContent: 'center',
+    marginTop: 12,
   },
   button: {
     paddingHorizontal: 20,
     paddingVertical: 12,
-    borderRadius: 8,
+    borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
-    minWidth: 100,
+    minWidth: 135,
   },
   primaryButton: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.danger,
   },
   secondaryButton: {
     backgroundColor: colors.darkGray,
@@ -138,7 +138,7 @@ export const reportStyles = StyleSheet.create({
     fontWeight: '600',
   },
   buttonTextPrimary: {
-    color: colors.black,
+    color: colors.white,
   },
   buttonTextSecondary: {
     color: colors.white,
